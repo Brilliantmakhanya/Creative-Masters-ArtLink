@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0b0e13;
+  --foreground: #e6e9ef;
+  --card: #0f141c;
+  --muted: #2a3340;
+  --accent: #00e6b8;
+  --accent-foreground: #0b0e13;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --background: #ffffff;
+    --foreground: #171717;
+    --card: #f8fafc;
+    --muted: #e5e7eb;
+    --accent: #0ea5e9;
+    --accent-foreground: #ffffff;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Custom utilities used by the design */
+.page-background {
+  @apply bg-background min-h-screen;
+  background-image: radial-gradient(60% 60% at 50% -10%, rgba(0, 230, 184, 0.08) 0%, rgba(0,0,0,0) 60%),
+    radial-gradient(40% 40% at 110% 10%, rgba(14, 165, 233, 0.08) 0%, rgba(0,0,0,0) 60%);
+}
+
+.text-enhanced { @apply text-foreground; }
+.text-muted-enhanced { @apply text-zinc-400; }
+
+.border-muted { @apply border-[color:var(--muted)]; }
+.bg-card { @apply bg-[color:var(--card)]; }
+
+.btn-cyber {
+  @apply relative inline-flex items-center justify-center rounded-md px-3 py-2 font-medium text-sm text-accent-foreground bg-accent transition shadow;
+}
+.btn-cyber.bg-transparent { @apply bg-transparent text-foreground border border-muted; }
+.btn-cyber:hover { filter: brightness(1.05); }
+
+.card-hover { @apply transition; }
+.card-hover:hover { @apply ring-1 ring-accent/30; }
